@@ -1494,7 +1494,7 @@ class ApplicationWindow(QMainWindow):
         'bbp_begin_to_bottom_ror', 'bbp_bottom_to_charge_ror', 'bbp_time_added_from_prev', 'bbp_begin', 'bbp_endroast_epoch_msec', 'bbp_endevents',
         'bbp_dropevents', 'bbp_dropbt', 'bbp_dropet', 'bbp_drop_to_end', 'schedule_day_filter', 'schedule_user_filter', 'schedule_machine_filter',
         'schedule_visible_filter', 'scheduler_tasks_visible', 'scheduler_completed_details_visible', 'scheduler_filters_visible', 'scheduler_auto_open',
-        'main_menu_actions_with_shortcuts', 'ui_mode', 'UIModeMenu',  'productionModeAction', 'defaultModeAction', 'expertModeAction', 'calculatorAction',
+        'main_menu_actions_with_shortcuts', 'ui_mode', 'UIModeMenu',  'productionModeAction', 'defaultModeAction', 'expertModeAction', 'calculatorAction', 'printLabelAction',
         'helpAboutAction', 'checkUpdateAction', 'errorAction', 'messageAction', 'serialAction', 'platformAction', 'aboutQtAction',
         'helpDocumentationAction', 'KshortCAction', 'profile_data_type_adapter', 'official_build',
         'qt_scale_factor', 'automatic_registration_period', 'mqtt', 'orbiter', 'machineNameAction', 'main_button_min_height', 'main_button_min_width',
@@ -2624,6 +2624,9 @@ class ApplicationWindow(QMainWindow):
 
         self.calculatorAction = QAction(QApplication.translate('Menu', 'Calculator'), self)
         self.calculatorAction.triggered.connect(self.calculator)
+        
+        self.printLabelAction = QAction("Print Label", self)
+        self.printLabelAction.triggered.connect(self.printLabel)
 
         # VIEW menu
 
@@ -4132,6 +4135,7 @@ class ApplicationWindow(QMainWindow):
             tools_menu.addMenu(self.temperatureMenu)
             tools_menu.addSeparator()
             tools_menu.addAction(self.calculatorAction)
+            tools_menu.addAction(self.printLabelAction)
         return tools_menu
 
     def create_view_menu(self, ui_mode:UI_MODE) -> QMenu:
@@ -25227,6 +25231,14 @@ class ApplicationWindow(QMainWindow):
     def calculator(self, _:bool = False) -> None:
         from artisanlib.calculator import calculatorDlg
         dialog = calculatorDlg(self,self)
+        dialog.setModal(False)
+        dialog.show()
+
+    @pyqtSlot()
+    @pyqtSlot(bool)
+    def printLabel(self, _:bool = False) -> None:
+        from artisanlib.label import printDlg
+        dialog = printDlg(self,self)
         dialog.setModal(False)
         dialog.show()
 

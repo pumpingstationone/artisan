@@ -1,0 +1,35 @@
+@page {
+    width: 57mm;
+    height: 31.75mm;
+}
+
+.container {
+    margin-left: 5px;
+    margin-top: 5px;
+}
+
+.datamatrix {
+    height: 20mm;
+    display: inline-block;
+    vertical-align: middle;
+    image-rendering: pixelated;
+}
+
+.body-text {
+    font-family: Arial, Verdana, Helvetica, sans;
+    font-size: 11px;
+    display: inline-block;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+    max-width: 32mm;
+}
+
+.title {
+    font-family: Arial, Verdana, Helvetica, sans;
+    font-weight: bold;
+    vertical-align: middle;
+    display: inline-block;
+    font-size: 14px;
+    padding-bottom: 5px;
+    overflow-wrap: break-word;
+}

@@ -6130,6 +6130,9 @@ class tgraphcanvas(QObject):
                 elif action == 25:
                     # Reset Canvas Color
                     self.aw.resetCanvasColorSignal.emit()
+                elif action == 26:
+                    # Print
+                    pass
                 alarm_comment:str = ''
                 if len(alarm_description)>1:
                     alarm_comment = f': {alarm_description[1]}'
